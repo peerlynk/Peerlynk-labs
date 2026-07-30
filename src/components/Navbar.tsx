@@ -54,6 +54,11 @@ export default function Navbar({
     navigate(url);
   };
 
+  const handleStartProject = () => {
+    setIsOpen(false);
+    navigate("/contact");
+  };
+
   const isActive = (itemUrl: string) => {
     if (itemUrl === "/") return path === "/";
     return path.startsWith(itemUrl);
@@ -195,7 +200,7 @@ export default function Navbar({
 
           {/* CTA */}
           <button
-            onClick={() => handleNavClick("/contact")}
+            onClick={handleStartProject}
             className="group relative inline-flex items-center justify-center overflow-hidden rounded-xl bg-gradient-to-r from-brand-cyan via-brand-blue to-brand-purple p-[1px]"
             id="nav-cta-contact"
           >
@@ -326,10 +331,7 @@ export default function Navbar({
               }`}
             >
               <button
-                onClick={() => {
-                  setIsOpen(false);
-                  navigate("/contact");
-                }}
+                onClick={handleStartProject}
                 className="w-full bg-gradient-to-r from-brand-cyan via-brand-blue to-brand-purple text-white py-4 rounded-xl font-bold flex items-center justify-center gap-2 shadow-xl shadow-brand-blue/20"
                 id="nav-mobile-cta"
               >
@@ -345,7 +347,7 @@ export default function Navbar({
                     : "text-slate-500"
                 }`}
               >
-                labs@peerlynk.com • +91 7599865700
+                peerlynk@gmail.com • +91 7599865700
               </div>
             </div>
           </div>

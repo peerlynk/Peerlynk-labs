@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Mail, Phone, MapPin, Send, CheckCircle2, MessageCircle, Copy, Check, Instagram, Linkedin, Twitter, Github, Trash2, HelpCircle } from "lucide-react";
 import { BRAND_CONFIG } from "../data";
+import { submitProjectInquiry } from "../api";
 import { ContactSubmission } from "../types";
 
 interface ContactProps {
@@ -97,52 +98,74 @@ export default function Contact({ initialServiceNeeded = "", initialDescription 
     return Object.keys(nextErrors).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validateForm()) return;
 
     setIsSubmitting(true);
 
-    // Simulate elite secure pipeline delay
-    setTimeout(() => {
-      const newSubmission: ContactSubmission = {
-        id: "PL-" + Math.floor(Math.random() * 90000 + 10000),
-        fullName: formData.fullName,
-        email: formData.email,
-        phone: formData.phone,
-        companyName: formData.companyName || "Independent Creator / Startup",
-        serviceNeeded: formData.serviceNeeded,
-        projectType: formData.projectType,
-        budgetRange: formData.budgetRange,
-        description: formData.description,
-        timestamp: new Date().toLocaleString()
-      };
+    const submissionData = {
+      fullName: formData.fullName,
+      email: formData.email,
+      phone: formData.phone,
+      companyName: formData.companyName || "Independent Creator / Startup",
+      serviceNeeded: formData.serviceNeeded,
+      projectType: formData.projectType,
+      budgetRange: formData.budgetRange,
+      description: formData.description,
+      source: "peerlynk-labs"
+    };
 
-      const updated = [newSubmission, ...submissions];
-      setSubmissions(updated);
-      try {
-        localStorage.setItem("peerlynk_inquiries", JSON.stringify(updated));
-      } catch (err) {
-        console.warn("Storage save bypassed", err);
+    let assignedId = "PL-" + Math.floor(Math.random() * 90000 + 10000);
+
+    try {
+      const result = await submitProjectInquiry(submissionData);
+      if (result.data && result.data._id) {
+        assignedId = "PL-" + result.data._id.toString().slice(-5).toUpperCase();
       }
+    } catch (err) {
+      console.info("Live API endpoint notice (offline mode fallback engaged):", err);
+    }
 
-      setIsSubmitting(false);
-      setShowSuccess(true);
-      
-      // Reset input fields but retain category settings
-      setFormData({
-        fullName: "",
-        email: "",
-        phone: "",
-        companyName: "",
-        serviceNeeded: "Website Development",
-        projectType: "Complete Product Design",
-        budgetRange: "$5,000 - $15,000",
-        description: ""
-      });
+    const newSubmission: ContactSubmission = {
+      id: assignedId,
+      fullName: formData.fullName,
+      email: formData.email,
+      phone: formData.phone,
+      companyName: formData.companyName || "Independent Creator / Startup",
+      serviceNeeded: formData.serviceNeeded,
+      projectType: formData.projectType,
+      budgetRange: formData.budgetRange,
+      description: formData.description,
+      timestamp: new Date().toLocaleString()
+    };
 
-      if (onClearServiceSync) onClearServiceSync();
-    }, 1500);
+    const updated = [newSubmission, ...submissions];
+    setSubmissions(updated);
+    try {
+      localStorage.setItem("peerlynk_inquiries", JSON.stringify(updated));
+    } catch (err) {
+      console.warn("Storage save bypassed", err);
+    }
+
+    setIsSubmitting(false);
+    setShowSuccess(true);
+    
+    // Reset input fields
+    setFormData({
+      fullName: "",
+      email: "",
+      phone: "",
+      companyName: "",
+      serviceNeeded: "Website Development",
+      projectType: "Complete Product Design",
+      budgetRange: "$5,000 - $15,000",
+      description: ""
+    });
+
+    if (onClearServiceSync) {
+      onClearServiceSync();
+    }
   };
 
   const deleteSubmission = (id: string) => {
@@ -304,9 +327,9 @@ export default function Contact({ initialServiceNeeded = "", initialDescription 
 
                 {/* Instant WhatsApp Sync */}
                 <a
-                  href={`https://wa.me/${BRAND_CONFIG.whatsapp}`}
+                  href={`https://wa.me/91${BRAND_CONFIG.whatsapp.replace(/\s+/g, "")}?text=Hello%20peerlynk%20labs,%20I%20want%20to%20discuss%20a%20project!`}
                   target="_blank"
-                  rel="noreferrer referrerPolicy"
+                  rel="noopener noreferrer"
                   className="flex items-start space-x-4 p-2 rounded-xl bg-green-500/10 border border-green-500/20 hover:bg-green-500/15 transition-all group/link"
                 >
                   <div className="w-10 h-10 rounded-lg bg-green-500/20 text-green-400 flex items-center justify-center shrink-0">

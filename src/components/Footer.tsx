@@ -41,6 +41,10 @@ export default function Footer({
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [coords, setCoords] = useState({ x: 0, y: 0 });
 
+  const handleStartProject = () => {
+    onNavClick("contact");
+  };
+
   const companyLinks = [
     { label: "Home Base", id: "home" },
     { label: "Our Work", id: "portfolio" },
@@ -87,7 +91,7 @@ export default function Footer({
       {/* CTA SECTION */}
       {/* ============================= */}
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-10 sm:pt-16">
+      <div className="relative z-10 max-w-[92rem] mx-auto px-4 sm:px-6 lg:px-12 pt-10 sm:pt-16">
         <motion.div
           onMouseMove={handleCtaMouseMove}
           initial={{ opacity: 0, y: 40 }}
@@ -167,7 +171,7 @@ export default function Footer({
               <motion.button
                 whileHover={{ scale: 1.03, y: -2 }}
                 whileTap={{ scale: 0.97 }}
-                onClick={() => onNavClick("contact")}
+                onClick={handleStartProject}
                 className="group flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-brand-cyan via-brand-blue to-brand-purple px-8 py-4 font-bold text-white shadow-xl"
               >
                 <span>Start a Project</span>
@@ -231,7 +235,7 @@ export default function Footer({
           }`}
         />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-16">
+        <div className="relative z-10 max-w-[92rem] mx-auto px-4 sm:px-6 lg:px-12 py-16">
           {/* GRID */}
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-12">
             {/* BRAND */}
@@ -486,27 +490,33 @@ export default function Footer({
                   </div>
                 </a>
 
-                {/* WHATSAPP */}
+                {/* WHATSAPP DIRECT CHAT CARD */}
                 <a
-                  href={`https://wa.me/91${BRAND_CONFIG.whatsapp}`}
+                  href={`https://wa.me/91${BRAND_CONFIG.whatsapp.replace(/\s+/g, "")}?text=Hello%20peerlynk%20labs,%20I%20want%20to%20discuss%20a%20project!`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`flex items-start gap-3 transition-all duration-300 ${
+                  className={`group flex items-center justify-between p-3.5 rounded-2xl border transition-all duration-300 ${
                     theme === "dark"
-                      ? "text-gray-300 hover:text-emerald-400"
-                      : "text-slate-700 hover:text-emerald-600"
+                      ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-400 hover:bg-emerald-500/20 hover:border-emerald-500/40 shadow-lg shadow-emerald-500/5"
+                      : "bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-100 shadow-sm"
                   }`}
                 >
-                  <MessageCircle className="w-4 h-4 text-emerald-400 mt-1 shrink-0" />
-
-                  <div>
-                    <span className="block font-mono text-[10px] uppercase tracking-[0.2em] text-gray-500 font-black">
-                      WhatsApp Hub
-                    </span>
-
-                    <span className="text-sm font-semibold">
-                      +91 {BRAND_CONFIG.whatsapp}
-                    </span>
+                  <div className="flex items-center gap-3">
+                    <div className="w-9 h-9 rounded-xl bg-emerald-500/20 flex items-center justify-center shrink-0 text-emerald-400">
+                      <MessageCircle className="w-5 h-5 animate-bounce" />
+                    </div>
+                    <div className="text-left">
+                      <span className="block font-mono text-[9px] uppercase tracking-[0.2em] opacity-80 font-black">
+                        Direct WhatsApp Chat
+                      </span>
+                      <span className="text-sm font-bold tracking-wide">
+                        +91 {BRAND_CONFIG.whatsapp}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-mono text-[10px] font-black uppercase tracking-wider group-hover:scale-105 transition-transform flex items-center gap-1 shrink-0">
+                    <span>Chat Now</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
                   </div>
                 </a>
 
@@ -551,7 +561,7 @@ export default function Footer({
               <motion.button
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                onClick={() => onNavClick("contact")}
+                onClick={handleStartProject}
                 className={`group relative overflow-hidden mt-8 flex w-full items-center justify-center gap-2 rounded-2xl border px-6 py-4 font-bold transition-all duration-300 ${
                   theme === "dark"
                     ? "bg-gradient-to-r from-brand-cyan/20 to-brand-purple/20 border-brand-cyan/30 text-white hover:from-brand-cyan/30"

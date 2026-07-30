@@ -10,52 +10,56 @@ const TEAM_MEMBERS = [
   {
     id: "dhruv-pal",
     name: "Dhruv Pal",
-    role: "Founder & Software Engineer",
-    description: "Focused on building scalable products, modern user experiences, full stack systems, and startup-focused digital platforms.",
+    role: "Founder & CEO",
+    description: "Founder and visionary leader who single-handedly conceptualized, designed, and built the entire Peerlynk platform from the ground up. Combines technical expertise with strategic thinking to turn innovative ideas into fully functional, scalable solutions.",
+    imageUrl: "https://res.cloudinary.com/dqppqvblk/image/upload/v1762668962/dhruvpal_fd00uj.jpg",
     initials: "DP",
     colorBg: "from-brand-cyan via-brand-blue to-brand-purple",
     textColor: "text-brand-cyan",
     badgeBg: "bg-brand-cyan/10 border-brand-cyan/20",
-    skills: ["System Architecture", "React", "Node.js", "Venture MVPs"],
-    github: "https://github.com/peerlynk",
-    linkedin: "https://linkedin.com/company/peerlynk"
-  },
-  {
-    id: "akash",
-    name: "Akash",
-    role: "Software Developer & Full Stack Developer",
-    description: "Works on frontend and backend systems, APIs, responsive interfaces, and scalable web applications.",
-    initials: "AK",
-    colorBg: "from-brand-blue to-cyan-500",
-    textColor: "text-brand-blue",
-    badgeBg: "bg-brand-blue/10 border-brand-blue/20",
-    skills: ["Frontend Sockets", "Express APIs", "React Native", "Tailwind UI"],
+    skills: ["Full Stack Architecture", "Product Design", "React / Node.js", "Venture MVPs"],
     github: "https://github.com/peerlynk",
     linkedin: "https://linkedin.com/company/peerlynk"
   },
   {
     id: "diwakar-singh",
     name: "Diwakar Singh",
-    role: "Full Stack Developer",
-    description: "Specialized in full stack development, backend architecture, database systems, and modern application development.",
+    role: "Full-Stack Engineer",
+    description: "Problem-solving enthusiast with expertise in full-stack development and DSA. Builds robust, efficient systems and contributes to high-performance, scalable applications.",
+    imageUrl: "https://res.cloudinary.com/dqppqvblk/image/upload/v1762668962/diwakarSingh_mzueoi.jpg",
     initials: "DS",
     colorBg: "from-brand-purple to-purple-600",
     textColor: "text-brand-purple",
     badgeBg: "bg-brand-purple/10 border-brand-purple/20",
-    skills: ["PostgreSQL", "Database Design", "Node Backend", "Server Deploy"],
+    skills: ["Full-Stack Dev", "DSA Optimization", "Node.js / Express", "PostgreSQL"],
+    github: "https://github.com/peerlynk",
+    linkedin: "https://linkedin.com/company/peerlynk"
+  },
+  {
+    id: "akash-kumar",
+    name: "Akash Kumar",
+    role: "Full-Stack Engineer",
+    description: "Web full-stack developer skilled in designing seamless and engaging user experiences. Strong background in DSA and creating scalable, maintainable applications.",
+    imageUrl: "https://res.cloudinary.com/dqppqvblk/image/upload/v1762668962/akashKumar_jyzzn5.jpg",
+    initials: "AK",
+    colorBg: "from-brand-blue to-cyan-500",
+    textColor: "text-brand-blue",
+    badgeBg: "bg-brand-blue/10 border-brand-blue/20",
+    skills: ["Frontend / UX", "DSA", "React & WebSockets", "Tailwind UI"],
     github: "https://github.com/peerlynk",
     linkedin: "https://linkedin.com/company/peerlynk"
   },
   {
     id: "ankit-pal",
     name: "Ankit Pal",
-    role: "Data Analyst",
-    description: "Focused on analytics, data processing, reporting systems, and data-driven insights for digital products.",
+    role: "Head of Sales & Marketing",
+    description: "Expert in driving growth and building strategic relationships. Focuses on delivering intelligent marketing solutions that enhance user engagement and platform adoption.",
+    imageUrl: "https://res.cloudinary.com/dqppqvblk/image/upload/v1762694700/ankitpal2_zpbfcb.jpg",
     initials: "AP",
     colorBg: "from-indigo-500 to-pink-500",
     textColor: "text-pink-500",
     badgeBg: "bg-pink-500/10 border-pink-500/20",
-    skills: ["Data Pipelines", "Excel Metrics", "SQL Analytics", "Reporting Systems"],
+    skills: ["Growth Strategy", "Client Relations", "User Acquisition", "Platform Marketing"],
     github: "https://github.com/peerlynk",
     linkedin: "https://linkedin.com/company/peerlynk"
   }
@@ -63,10 +67,7 @@ const TEAM_MEMBERS = [
 
 export default function Team({ theme, onJoinClick }: TeamProps) {
   const handleJoinTeam = () => {
-    onJoinClick(
-      "Join the Engineering Team",
-      "I am interested in exploring engineering sync opportunities, project collaborations, or developer openings with the peerlynk labs team.\n\nMy primary technology focus is: "
-    );
+    window.open("https://career.peerlynk.com", "_blank");
   };
 
   return (
@@ -102,12 +103,12 @@ export default function Team({ theme, onJoinClick }: TeamProps) {
           <h2 className={`font-display font-bold text-3xl sm:text-4xl md:text-5xl tracking-tight ${
             theme === "dark" ? "text-white" : "text-slate-900"
           }`}>
-            Meet The Team
+            Meet Our Team
           </h2>
           <p className={`font-sans text-sm sm:text-base mt-4 leading-relaxed max-w-2xl ${
             theme === "dark" ? "text-gray-400" : "text-slate-600"
           }`}>
-            A passionate team focused on building modern digital products, scalable platforms, and high-quality software solutions. We coordinate directly to deliver clean software payloads.
+            Our team is made up of passionate individuals dedicated to building the future of digital products, educational platforms, and high-performance software systems.
           </p>
         </div>
 
@@ -143,17 +144,25 @@ export default function Team({ theme, onJoinClick }: TeamProps) {
                     {/* Ring glow effect */}
                     <div className={`absolute -inset-1 rounded-full bg-gradient-to-tr ${member.colorBg} opacity-0 group-hover:opacity-100 blur-[8px] transition-all duration-500 scale-105`} />
                     
-                    {/* Main decorative design initials logo */}
-                    <div className={`relative w-28 h-28 rounded-full bg-gradient-to-tr ${member.colorBg} p-[2px] transition-transform duration-500 group-hover:rotate-6`}>
-                      <div className={`w-full h-full rounded-full flex items-center justify-center font-display font-extrabold text-2xl tracking-wider text-white shadow-inner ${
-                        theme === "dark" ? "bg-brand-dark" : "bg-slate-900"
-                      }`}>
-                        {member.initials}
-                      </div>
+                    {/* Main portrait image / avatar fallback */}
+                    <div className={`relative w-28 h-28 rounded-full bg-gradient-to-tr ${member.colorBg} p-[2px] transition-transform duration-500 group-hover:rotate-3 overflow-hidden`}>
+                      {member.imageUrl ? (
+                        <img
+                          src={member.imageUrl}
+                          alt={member.name}
+                          className="w-full h-full rounded-full object-cover object-center shadow-inner"
+                        />
+                      ) : (
+                        <div className={`w-full h-full rounded-full flex items-center justify-center font-display font-extrabold text-2xl tracking-wider text-white shadow-inner ${
+                          theme === "dark" ? "bg-brand-dark" : "bg-slate-900"
+                        }`}>
+                          {member.initials}
+                        </div>
+                      )}
                     </div>
 
                     {/* Operational Online Ping Spot */}
-                    <div className="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-green-500 border-2 border-white dark:border-brand-dark flex items-center justify-center shadow-lg">
+                    <div className="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-green-500 border-2 border-white dark:border-brand-dark flex items-center justify-center shadow-lg z-10">
                       <div className="w-1.5 h-1.5 rounded-full bg-green-100 animate-pulse" />
                     </div>
                   </div>
@@ -297,3 +306,4 @@ export default function Team({ theme, onJoinClick }: TeamProps) {
     </section>
   );
 }
+

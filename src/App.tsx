@@ -35,6 +35,8 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 
+import { BRAND_CONFIG } from "./data";
+
 function MainApp() {
   const { path, navigate } = useRouter();
   const [theme, setTheme] = useState<"dark" | "light">("light");
@@ -43,6 +45,10 @@ function MainApp() {
 
   const toggleTheme = () => {
     setTheme((t) => (t === "dark" ? "light" : "dark"));
+  };
+
+  const handleStartProject = () => {
+    navigate("/contact");
   };
 
   const handleSelectService = (serviceTitle: string, description: string) => {
@@ -82,9 +88,9 @@ function MainApp() {
           <>
             <Hero
               theme={theme}
-              onStartProject={() => navigate("/contact")}
+              onStartProject={handleStartProject}
               onViewWork={() => navigate("/work")}
-              onContactUs={() => navigate("/contact")}
+              onContactUs={handleStartProject}
             />
             <TrustSection theme={theme} />
             <Services theme={theme} onSelectServiceForProject={handleSelectService} />

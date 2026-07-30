@@ -14,7 +14,7 @@ export const BRAND_CONFIG = {
   domain: "labs.peerlynk.com",
   phone: "+91 7599865700",
   whatsapp: "7599865700",
-  email: "labs@peerlynk.com",
+  email: "peerlynk@gmail.com",
   location: "New Delhi, India",
   instagram: "https://instagram.com/peerlynk",
   linkedin: "https://linkedin.com/company/peerlynk",
@@ -277,196 +277,201 @@ export const TECHNOLOGIES: Technology[] = [
 ];
 
 export const PORTFOLIO_PROJECTS: ProjectItem[] = [
-  // WEBSITES
-  {
-    id: "peerlynk-website",
-    name: "peerlynk Website",
-    clientType: "Venture Hackers",
-    category: "Website Showcase",
-    description: "An elegant Next.js marketing engine with interactive 3D components and modular blocks.",
-    detailedDescription: "A gorgeous, lightning-fast marketing website with rich interactive visualizers, modern typographic layout rhythm, and instant rendering scores built using serverless edge hosting architectures.",
-    techStack: ["Next.js", "React", "Tailwind CSS", "Vercel", "motion"],
-    duration: "4 Weeks",
-    result: "Achieved continuous 100/100 Lighthouse performance and 4x higher trial signups.",
-    imageAlt: "peerlynk corporate marketing web page layout with grid structure",
-    metrics: [
-      { label: "Performance Score", value: "100/100" },
-      { label: "User Session Time", value: "+180%" },
-      { label: "Total Visits Scale", value: "1.2M / mo" }
-    ]
-  },
-  {
-    id: "cravenutri-website",
-    name: "CraveNutri Website",
-    clientType: "Wellness Group",
-    category: "Website Showcase",
-    description: "A subscription-based meal planner platform featuring animated visual product galleries.",
-    detailedDescription: "A highly conversion-focused marketing hub showcasing delicious nutritional programs, detailed user intake funnels, and integrated Stripe recurrent payment routines.",
-    techStack: ["Next.js", "React", "Tailwind CSS", "GraphQL", "Stripe API"],
-    duration: "5 Weeks",
-    result: "Boosted product conversion rates by a verified 45% within the first month.",
-    imageAlt: "CraveNutri subscription landing page visual design",
-    metrics: [
-      { label: "Conversion rate", value: "8.4%" },
-      { label: "Page Load Speed", value: "0.6s" },
-      { label: "Checkout Drop Rate", value: "-40%" }
-    ]
-  },
-  {
-    id: "nextwise-website",
-    name: "NextWise Website",
-    clientType: "Fintech Startup",
-    category: "Website Showcase",
-    description: "A fast, content-driven global market intelligence landing and interactive portal.",
-    detailedDescription: "A bespoke marketing workspace styled with beautiful glassmorphic content cards, dark mode accents, with seamless API integration for live market ticket grids.",
-    techStack: ["React", "Tailwind CSS", "Vercel", "motion", "REST APIs"],
-    duration: "4 Weeks",
-    result: "Deployed to Vercel global edge for instant loading across international markets.",
-    imageAlt: "NextWise financial platform dashboard layout screens",
-    metrics: [
-      { label: "Edge Latency", value: "< 50ms" },
-      { label: "Weekly Signups", value: "+4,500" },
-      { label: "SEO Core Ranking", value: "Top 3" }
-    ]
-  },
-  {
-    id: "extra-websites-placeholder",
-    name: "Additional custom websites",
-    clientType: "Active Brands Portfolio",
-    category: "Website Showcase",
-    description: "Bespoke high-performance websites engineered to stand out and capture traffic.",
-    detailedDescription: "Placeholder illustrating various custom enterprise projects tailored around proprietary visual styles, lightning fast SEO configurations, and seamless content structures.",
-    techStack: ["React", "Tailwind CSS", "Next.js", "Docker", "AWS"],
-    duration: "Varies",
-    result: "Custom tailored to each brand's specific growth targets and structural standards.",
-    imageAlt: "Various premium web design previews grid block",
-    metrics: [
-      { label: "Development Speed", value: "10-15 Days" },
-      { label: "Average Lighthouse", value: "95+" },
-      { label: "Responsive Tests", value: "100%" }
-    ]
-  },
-
-  // APPS
+  // 1. FLAGSHIP MOBILE APP: Peerlynk Android App
   {
     id: "peerlynk-app",
-    name: "peerlynk App",
-    clientType: "Social Ecosystem",
+    name: "Peerlynk Android App",
+    clientType: "Android Mobile App",
     category: "Mobile App Showcase",
-    description: "A high-performance iOS and Android client for instant network collaborations.",
-    detailedDescription: "A native-grade real-time developer collaboration application highlighting fast offline-first local datastores, seamless chat networks, and customized push notification cascades.",
+    description: "Official Android mobile application for Peerlynk — campus messaging, peer networking, and live push alerts.",
+    detailedDescription: "Native-grade cross-platform mobile application available on Google Play Store. Features instant WebSockets push channels, student chat groups, offline datastore caching, and fluid gesture navigation.",
     techStack: ["React Native", "Expo", "Socket.io", "Node.js", "Firebase"],
-    duration: "8 Weeks",
-    result: "Sustainably handles 50k active concurrent app connections with millisecond response.",
-    imageAlt: "peerlynk mobile application user interface mockups screen",
+    duration: "Live on Play Store",
+    result: "Live on Google Play Store with 4.9★ rating and instant push delivery.",
+    imageAlt: "Peerlynk mobile application user interface mockups on Android",
+    imageUrl: "https://res.cloudinary.com/ds3pxv56f/image/upload/v1785420740/home_feed_rttxyd.png",
+    liveUrl: "https://play.google.com/store/apps/details?id=com.peerlynk.network",
     metrics: [
-      { label: "Active Mobile Users", value: "150,000" },
-      { label: "Push Delivery Rate", value: "99.9%" },
-      { label: "App Store Assessment", value: "4.9 Stars" }
+      { label: "Play Store Status", value: "Live App" },
+      { label: "Push Delivery", value: "99.9%" },
+      { label: "User Assessment", value: "4.9 Stars" }
     ]
   },
+  // 2. FLAGSHIP WEBSITE: peerlynk Platform
+  {
+    id: "peerlynk-website",
+    name: "peerlynk Platform",
+    clientType: "Academic Social Network",
+    category: "Website Showcase",
+    description: "The Academic Social Network platform connecting students, university notes, and campus peer collaboration.",
+    detailedDescription: "A production academic social network engineered for college students. Built with Next.js & React, featuring real-time peer discovery, subject discussion hubs, notes distribution channels, and edge network rendering.",
+    techStack: ["Next.js", "React", "Tailwind CSS", "Vercel", "WebSockets"],
+    duration: "Live Production",
+    result: "Achieved 100/100 Lighthouse performance score and serving campus communities.",
+    imageAlt: "peerlynk social network platform interface",
+    imageUrl: "https://res.cloudinary.com/ds3pxv56f/image/upload/v1785418834/0peerlynk_vgjzdf.png",
+    liveUrl: "https://peerlynk.com",
+    metrics: [
+      { label: "Performance Score", value: "100/100" },
+      { label: "Network Latency", value: "< 18ms" },
+      { label: "Campus Networks", value: "Multi-Hub" }
+    ]
+  },
+  // 3. FLAGSHIP WEBSITE: CraveNutri Health E-Commerce
+  {
+    id: "cravenutri-website",
+    name: "CraveNutri Health E-Commerce",
+    clientType: "Health & Nutrition D2C",
+    category: "Website Showcase",
+    description: "Premium healthy snacks and max nutrition foods e-commerce store with Razorpay checkout integration.",
+    detailedDescription: "Full-stack direct-to-consumer e-commerce brand built for high conversion. Features fast product filtering, interactive nutrition breakdown cards, integrated Razorpay payment gateway, and dynamic cart state management.",
+    techStack: ["React", "Tailwind CSS", "Razorpay API", "Node.js", "MongoDB"],
+    duration: "Live E-Commerce",
+    result: "Sub-second load times and seamless India-wide checkout completion flow.",
+    imageAlt: "CraveNutri online healthy snacks e-commerce website design",
+    imageUrl: "https://res.cloudinary.com/ds3pxv56f/image/upload/v1785418839/cravenutri_shwujq.png",
+    liveUrl: "https://cravenutri.com",
+    metrics: [
+      { label: "Page Load Speed", value: "0.6s" },
+      { label: "Payment Gateway", value: "Razorpay" },
+      { label: "Checkout Flow", value: "Instant" }
+    ]
+  },
+  // 4. FLAGSHIP MOBILE APP: CraveNutri Mobile App
   {
     id: "cravenutri-app",
-    name: "CraveNutri App",
-    clientType: "Health & Fitness Co",
+    name: "CraveNutri Mobile App",
+    clientType: "Mobile Application",
     category: "Mobile App Showcase",
-    description: "A gorgeous nutrition tracker and scanner with interactive dashboard overlays.",
-    detailedDescription: "A custom biometric mapping application containing live bar code integrations, daily hydration charts, and high-contrast nutrition profile visual summaries.",
-    techStack: ["React Native", "Expo", "MongoDB", "Express", "Recharts"],
-    duration: "9 Weeks",
-    result: "Rated in Top #50 free medical app directories after launching on App Store.",
-    imageAlt: "CraveNutri mobile nutrition application barcode scan interface",
+    description: "Native iOS & Android mobile shopping experience for CraveNutri healthy snacks & nutrition programs.",
+    detailedDescription: "Full-stack mobile application developed for CraveNutri. Built with React Native & Expo, featuring native product intake screens, daily nutritional tracking overlays, and offline basket caching.",
+    techStack: ["React Native", "Expo", "Node.js", "MongoDB", "Redux"],
+    duration: "Build Complete",
+    result: "Production-ready cross-platform mobile app compiled for deployment.",
+    imageAlt: "CraveNutri mobile application UI screenshot",
+    imageUrl: "https://res.cloudinary.com/ds3pxv56f/image/upload/v1785419420/cravenutri_app_pcqxi3.jpg",
     metrics: [
-      { label: "Average Rating", value: "4.8" },
-      { label: "Food Log Velocity", value: "3.2s" },
-      { label: "Monthly Actives", value: "85,000" }
+      { label: "App Status", value: "Build Ready" },
+      { label: "Shared Code", value: "95%" },
+      { label: "UX Assessment", value: "4.9★" }
     ]
   },
+  // 5. CodeTogether IDE
   {
-    id: "extra-apps-placeholder",
-    name: "More mobile apps placeholder",
-    clientType: "Enterprise Solutions",
-    category: "Mobile App Showcase",
-    description: "Elegantly coded cross-platform mobile tools designed for the modern palm.",
-    detailedDescription: "Ongoing iterations covering specialized local storage structures, background synchronization helpers, sensor trackers, and smooth gesture transitions.",
-    techStack: ["React Native", "Firebase", "TypeScript", "Node.js", "AWS"],
-    duration: "Varies",
-    result: "Engineered single-codebase architectures that decrease app development bills strictly by 50%.",
-    imageAlt: "Multiple mobile app devices mockup preview layout",
-    metrics: [
-      { label: "Cross Platform Code", value: "95% Shared" },
-      { label: "Android Crash Rate", value: "< 0.05%" },
-      { label: "Apple Acceptance Speed", value: "24 Hours" }
-    ]
-  },
-
-  // DASHBOARDS
-  {
-    id: "peerlynk-dashboard",
-    name: "peerlynk Dashboard",
-    clientType: "Product Operations Hub",
+    id: "codetogether-app",
+    name: "CodeTogether IDE",
+    clientType: "Developer Tool Product",
     category: "Dashboard Showcase",
-    description: "Core administrative panel monitoring live code pipelines, and client requests.",
-    detailedDescription: "A beautifully styled control console demonstrating clean system visual states, user activity histograms, real-time deployment streams, and role access settings dashboards.",
-    techStack: ["React", "Tailwind CSS", "Socket.io", "PostgreSQL", "Node.js"],
-    duration: "7 Weeks",
-    result: "Accelerated developer assignment speed by 60% with unified team request boards.",
-    imageAlt: "peerlynk cloud operation control center live metrics monitoring interface",
+    description: "Real-time collaborative code editor allowing 2+ developers to write code simultaneously in shared room spaces.",
+    detailedDescription: "High-performance real-time web IDE engineered for pair programming. Features multi-user live cursor tracking, synchronized syntax-highlighted code editor, instant code execution, and WebSocket socket room routing.",
+    techStack: ["React", "WebSockets", "Monaco Editor", "Node.js", "Tailwind CSS"],
+    duration: "Live Product",
+    result: "Sub-10ms operational synchronization latency for live pair programming.",
+    imageAlt: "CodeTogether real time collaborative code editor interface",
+    imageUrl: "https://res.cloudinary.com/ds3pxv56f/image/upload/v1785419157/Screenshot_2026-07-30_191448_v3tkrk.png",
+    liveUrl: "https://codetogether2.netlify.app/",
     metrics: [
-      { label: "Daily Transactions", value: "2.4M" },
-      { label: "Database Sync Delay", value: "< 150ms" },
-      { label: "Staff Efficiency", value: "+55%" }
+      { label: "Sync Latency", value: "< 10ms" },
+      { label: "Multi-User Mode", value: "Live Sync" },
+      { label: "Execution Engine", value: "Instant" }
     ]
   },
+  // 6. NextWise Market Intelligence
   {
-    id: "analytics-dashboard",
-    name: "Analytics Dashboard",
-    clientType: "Fintech & Data Brands",
+    id: "nextwise-website",
+    name: "NextWise Market Intelligence",
+    clientType: "Fintech Analytics",
     category: "Dashboard Showcase",
-    description: "Sleek data intelligence center presenting interactive cohorts and api monitors.",
-    detailedDescription: "A highly complex visual setup charting exact user behaviors, web vitals indicators, geographical distributions, and cloud server health logs on a live dashboard canvas.",
-    techStack: ["React", "Tailwind CSS", "Recharts", "Node.js", "MongoDB"],
-    duration: "6 Weeks",
-    result: "Streamlined performance review reporting times down from 4 hours to instantaneous.",
-    imageAlt: "Analytics console mockup featuring line charts and metrics grids",
+    description: "Real-time market analytics portal rendering live financial tickers, stock trends, and interactive graphs.",
+    detailedDescription: "Enterprise financial dashboard engineered to handle high-frequency data streams. Built with React and responsive canvas chart libraries, delivering real-time stock/crypto tickers and portfolio analysis with zero UI lag.",
+    techStack: ["React", "Vite", "Tailwind CSS", "Recharts", "REST APIs"],
+    duration: "Live Deployment",
+    result: "Smooth 60fps charting performance rendering over 10k data points.",
+    imageAlt: "NextWise financial market intelligence analytics dashboard screen",
+    imageUrl: "https://res.cloudinary.com/ds3pxv56f/image/upload/v1785419155/Screenshot_2026-07-30_191519_l1lreb.png",
+    liveUrl: "https://nextwise.onrender.com/",
     metrics: [
-      { label: "Interactive Charts", value: "12 Layouts" },
-      { label: "Raw Event Capacity", value: "5.5M / day" },
-      { label: "Data Latency Rate", value: "0.2s" }
+      { label: "Edge Latency", value: "< 50ms" },
+      { label: "Chart Performance", value: "60 FPS" },
+      { label: "Data Pipeline", value: "Live Feed" }
     ]
   },
+  // 7. Peerlynk Admin Control Panel
   {
-    id: "admin-panels",
-    name: "Admin Panels Hub",
-    clientType: "Internal Operations Teams",
+    id: "peerlynk-pannel",
+    name: "Peerlynk Operations Admin Panel",
+    clientType: "Internal Operations Suite",
     category: "Dashboard Showcase",
-    description: "Secure, role-based visual panels featuring automated multi-step custom workflows.",
-    detailedDescription: "A solid internal configuration suite helping operations managers update prices instantly, manage user profiles, dispatch transactional mailers, and trigger custom database indices easily.",
-    techStack: ["React", "Express.js", "PostgreSQL", "Tailwind CSS", "Socket.io"],
-    duration: "5 Weeks",
-    result: "Empowered support staff to self-resolve 90% of user data adjustments without requesting dev help.",
-    imageAlt: "Database record table admin layout with filters list",
+    description: "Core administrative control console managing live user accounts, campus telemetry, socket pipelines & DB indexes.",
+    detailedDescription: "High-security enterprise operations portal. Features role-based access controls (RBAC), real-time user ingestion monitoring, content moderation queues, and live server health metrics.",
+    techStack: ["React", "Tailwind CSS", "PostgreSQL", "Node.js", "WebSockets"],
+    duration: "Enterprise Tool",
+    result: "Streamlined multi-campus operations & user management in real time.",
+    imageAlt: "Peerlynk administrative operations control panel dashboard",
+    imageUrl: "https://res.cloudinary.com/ds3pxv56f/image/upload/v1785420610/0peerlynk_pannel_es1mu0.png",
     metrics: [
-      { label: "Ticket Resolution time", value: "-75%" },
-      { label: "Access Security Score", value: "100%" },
-      { label: "Table Page Loads", value: "85ms" }
+      { label: "Access Security", value: "RBAC Sealed" },
+      { label: "Data Latency", value: "< 100ms" },
+      { label: "Ops Efficiency", value: "+60%" }
     ]
   },
+  // 8. CraveNutri Admin Panel
   {
-    id: "business-systems",
-    name: "Business Management Systems",
-    clientType: "Supply Chain & Retail Partners",
+    id: "cravenutri-pannel",
+    name: "CraveNutri E-Commerce Admin Panel",
+    clientType: "Merchant Control Center",
     category: "Dashboard Showcase",
-    description: "Enterprise supply control boards optimizing inventory records and carrier lines.",
-    detailedDescription: "A highly resilient private portal tracking material movements, verifying carrier logs, and calculating delivery timetables via advanced mapping and routing arrays.",
-    techStack: ["React", "Express.js", "MongoDB", "Tailwind CSS", "AWS", "GitHub"],
-    duration: "10 Weeks",
-    result: "Decreased stock-out incidences by 32% due to smart predictive alerts configuration.",
-    imageAlt: "Inventory status chart boards with responsive filters list",
+    description: "Comprehensive merchant operations dashboard for tracking sales revenue, orders, inventory & delivery lines.",
+    detailedDescription: "Bespoke merchant dashboard suite. Integrates real-time inventory management, Razorpay transaction analytics, order dispatch workflows, and customer retention metrics.",
+    techStack: ["React", "Tailwind CSS", "MongoDB", "Express", "Chart.js"],
+    duration: "Merchant System",
+    result: "Empowered management team to process orders and track inventory seamlessly.",
+    imageAlt: "CraveNutri merchant admin panel dashboard",
+    imageUrl: "https://res.cloudinary.com/ds3pxv56f/image/upload/v1785420604/cravenutri_pannel_hgztlz.png",
     metrics: [
-      { label: "Inventory Velocity", value: "+24%" },
-      { label: "Fulfillment SLA", value: "99.94%" },
-      { label: "API Sync Interval", value: "Instant" }
+      { label: "Order Pipeline", value: "Automated" },
+      { label: "Reconciliation", value: "Real-Time" },
+      { label: "Resolution", value: "Instant" }
+    ]
+  },
+  // 9. Peerlynk Network Hub
+  {
+    id: "peerlynk-about",
+    name: "Peerlynk Network Hub",
+    clientType: "Corporate Platform",
+    category: "Website Showcase",
+    description: "Institutional landing portal & team showcase for Peerlynk academic network platform.",
+    detailedDescription: "The central web hub for Peerlynk (`about.peerlynk.com`) featuring company mission, student community achievements, team member spotlights, and brand storytelling.",
+    techStack: ["React", "Tailwind CSS", "Vercel", "motion"],
+    duration: "Live Web Portal",
+    result: "Continuous 100/100 Lighthouse performance with crisp modern typography.",
+    imageAlt: "Peerlynk about and institutional platform webpage layout",
+    imageUrl: "https://res.cloudinary.com/ds3pxv56f/image/upload/v1785418834/about_peerlynk_gxwytj.png",
+    liveUrl: "https://about.peerlynk.com",
+    metrics: [
+      { label: "Lighthouse Score", value: "100/100" },
+      { label: "Domain Suite", value: "Multi-Sub" },
+      { label: "SEO Indexing", value: "Verified" }
+    ]
+  },
+  // 10. Peerlynk Careers Portal
+  {
+    id: "peerlynk-career",
+    name: "Peerlynk Careers Portal",
+    clientType: "Recruitment & Careers",
+    category: "Website Showcase",
+    description: "Talent recruitment and developer applications portal for the Peerlynk ecosystem.",
+    detailedDescription: "High-performance student & developer recruitment portal (`career.peerlynk.com`) with candidate applications tracking, interactive position filters, and instant notification relays.",
+    techStack: ["React", "Tailwind CSS", "Node.js", "Vercel"],
+    duration: "Live Web Portal",
+    result: "Streamlined applicant tracking with sub-second page loads.",
+    imageAlt: "Peerlynk career portal webpage layout",
+    imageUrl: "https://res.cloudinary.com/ds3pxv56f/image/upload/v1785418836/careerpeerlynk_vrixrk.png",
+    liveUrl: "https://career.peerlynk.com",
+    metrics: [
+      { label: "Application Speed", value: "< 0.5s" },
+      { label: "Candidate Pipeline", value: "Automated" },
+      { label: "Uptime", value: "99.9%" }
     ]
   }
 ];
